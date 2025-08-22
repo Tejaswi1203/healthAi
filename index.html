@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthAI - Your Personal Health Checker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%236366f1' d='M23.6 4c-2.1 0-4.1 1-5.6 2.6C16.6 5 14.6 4 12.4 4 8.6 4 6 6.7 6 10.6c0 6 9.6 11.4 11.7 12.6.2.1.4.1.6 0C16.4 22 26 16.6 26 10.6 26 6.7 23.4 4 19.6 4z'/%3E%3C/svg%3E" type="image/svg+xml">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-heartbeat me-2"></i>
+                HealthAI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" data-i18n="nav.home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#check" data-i18n="nav.healthCheck">Health Check</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="langDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-globe me-2"></i><span id="currentLang">EN</span>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="langDropdown">
+                            <li><a class="dropdown-item lang-option" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item lang-option" data-lang="hi">हिन्दी</a></li>
+                            <li><a class="dropdown-item lang-option" data-lang="te">తెలుగు</a></li>
+                            <li><a class="dropdown-item lang-option" data-lang="ta">தமிழ்</a></li>
+                            <li><a class="dropdown-item lang-option" data-lang="es">Español</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item d-flex align-items-center ms-2">
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="darkModeToggle">
+                            <label class="form-check-label small" for="darkModeToggle"><i class="fas fa-moon"></i></label>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-sm btn-outline-primary ms-2" data-bs-toggle="modal" data-bs-target="#authModal" id="authBtn"><i class="fas fa-user me-1"></i><span data-i18n="nav.login">Login</span></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Tabs Navigation -->
+    <div class="bg-light border-bottom">
+        <div class="container py-2">
+            <ul class="nav nav-pills flex-wrap gap-2" id="appTabs">
+                <li class="nav-item"><a class="nav-link active" data-section="home" href="#home"><i class="fas fa-house me-1"></i>Home</a></li>
+                <li class="nav-item"><a class="nav-link" data-section="check" href="#check"><i class="fas fa-stethoscope me-1"></i>Health Check</a></li>
+                <li class="nav-item"><a class="nav-link" data-section="tracker" href="#tracker"><i class="fas fa-list-check me-1"></i>Diet & Lifestyle</a></li>
+                <li class="nav-item"><a class="nav-link" data-section="reports" href="#reports"><i class="fas fa-chart-line me-1"></i>Reports</a></li>
+                <li class="nav-item"><a class="nav-link" data-section="doctor" href="#doctor"><i class="fas fa-user-md me-1"></i>Doctor Connect</a></li>
+                <li class="nav-item"><a class="nav-link" data-section="settings" href="#settings"><i class="fas fa-gear me-1"></i>Settings</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            Check Your Health <span class="highlight">Smartly</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            Get a quick health check using AI. Find out your risk for common health problems in just a few minutes.
+                        </p>
+                        <div class="hero-features">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Fast & Easy</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Private & Secure</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Free to Use</span>
+                            </div>
+                        </div>
+                        <div class="hero-buttons">
+                            <a href="#check" class="btn btn-primary btn-lg">
+                                <i class="fas fa-play me-2"></i>Start Health Check
+                            </a>
+                            <a href="#about" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-info-circle me-2"></i>Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="floating-card card-1">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Heart Health</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-tint"></i>
+                            <span>Blood Sugar</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-dna"></i>
+                            <span>Cancer Risk</span>
+                        </div>
+                        <div class="main-hero-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Check Section -->
+    <section id="check" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">
+                        <i class="fas fa-stethoscope me-3"></i>Your Health Check
+                    </h2>
+                    <p class="section-subtitle">Tell us about yourself and we'll check your health risks</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- Input Form -->
+                <div class="col-lg-6">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h5>
+                                <i class="fas fa-user me-2"></i><span data-i18n="form.title">Your Information</span>
+                            </h5>
+                            <p data-i18n="form.subtitle">Fill in your details below</p>
+                        </div>
+                        <div class="form-body">
+                            <form id="predictionForm">
+                                <div class="form-step active" data-step="1">
+                                    <h6 class="step-title" data-i18n="form.basicInfo">Basic Info</h6>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="age" class="form-label">
+                                                <i class="fas fa-birthday-cake me-2"></i><span data-i18n="form.age">Age</span>
+                                            </label>
+                                            <input type="number" class="form-control" id="age" required min="1" max="120" placeholder="Enter your age">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="gender" class="form-label">
+                                                <i class="fas fa-venus-mars me-2"></i><span data-i18n="form.gender">Gender</span>
+                                            </label>
+                                            <select class="form-select" id="gender" required>
+                                                <option value="">Choose gender</option>
+                                                <option value="1" data-i18n="form.male">Male</option>
+                                                <option value="0" data-i18n="form.female">Female</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="bmi" class="form-label">
+                                                <i class="fas fa-weight me-2"></i><span>BMI</span>
+                                            </label>
+                                            <input type="number" class="form-control" id="bmi" required min="15" max="50" step="0.1" placeholder="Your BMI">
+                                            <small class="form-text">Normal: 18.5-24.9</small>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="restingBP" class="form-label">
+                                                <i class="fas fa-tachometer-alt me-2"></i><span data-i18n="form.bp">Blood Pressure</span>
+                                            </label>
+                                            <input type="number" class="form-control" id="restingBP" required min="90" max="200" placeholder="mm Hg">
+                                            <small class="form-text">Normal: 90-140</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-step" data-step="2">
+                                    <h6 class="step-title" data-i18n="form.healthDetails">Health Details</h6>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="cholesterol" class="form-label">
+                                                <i class="fas fa-droplet me-2"></i><span data-i18n="form.cholesterol">Cholesterol</span>
+                                            </label>
+                                            <input type="number" class="form-control" id="cholesterol" required min="100" max="600" placeholder="mg/dl">
+                                            <small class="form-text">Normal: 100-200</small>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="fastingBS" class="form-label">
+                                                <i class="fas fa-cookie-bite me-2"></i><span data-i18n="form.highSugar">High Blood Sugar?</span>
+                                            </label>
+                                            <select class="form-select" id="fastingBS" required>
+                                                <option value="">Choose</option>
+                                                <option value="1">Yes, above 120</option>
+                                                <option value="0">No, below 120</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="maxHR" class="form-label">
+                                                <i class="fas fa-heart me-2"></i><span data-i18n="form.maxHr">Max Heart Rate</span>
+                                            </label>
+                                            <input type="number" class="form-control" id="maxHR" required min="60" max="202" placeholder="Beats per minute">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="exerciseAngina" class="form-label">
+                                                <i class="fas fa-running me-2"></i><span data-i18n="form.exerciseAngina">Chest Pain During Exercise?</span>
+                                            </label>
+                                            <select class="form-select" id="exerciseAngina" required>
+                                                <option value="">Choose</option>
+                                                <option value="1">Yes</option>
+                                                <option value="0">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-step" data-step="3">
+                                    <h6 class="step-title" data-i18n="form.tests">Medical Tests</h6>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="chestPain" class="form-label">
+                                                <i class="fas fa-lungs me-2"></i><span data-i18n="form.chestPain">Chest Pain Type</span>
+                                            </label>
+                                            <select class="form-select" id="chestPain" required>
+                                                <option value="">Choose type</option>
+                                                <option value="0">Typical (during stress)</option>
+                                                <option value="1">Atypical (not typical)</option>
+                                                <option value="2">Non-anginal (not heart-related)</option>
+                                                <option value="3">None</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="restingECG" class="form-label">
+                                                <i class="fas fa-wave-square me-2"></i><span data-i18n="form.ecg">ECG Results</span>
+                                            </label>
+                                            <select class="form-select" id="restingECG" required>
+                                                <option value="">Choose result</option>
+                                                <option value="0">Normal</option>
+                                                <option value="1">ST-T Wave Problem</option>
+                                                <option value="2">Left Ventricular Problem</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="oldPeak" class="form-label">
+                                                <i class="fas fa-chart-line me-2"></i>ST Depression
+                                            </label>
+                                            <input type="number" class="form-control" id="oldPeak" required min="0" max="6.2" step="0.1" placeholder="0.0 to 6.2">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="stSlope" class="form-label">
+                                                <i class="fas fa-arrow-up me-2"></i>ST Slope
+                                            </label>
+                                            <select class="form-select" id="stSlope" required>
+                                                <option value="">Choose slope</option>
+                                                <option value="0">Upsloping</option>
+                                                <option value="1">Flat</option>
+                                                <option value="2">Downsloping</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-navigation">
+                                    <button type="button" class="btn btn-outline-primary" id="prevStep" style="display: none;">
+                                        <i class="fas fa-arrow-left me-2"></i><span data-i18n="form.prev">Previous</span>
+                                    </button>
+                                    <button type="button" class="btn btn-primary" id="nextStep">
+                                        <span data-i18n="form.next">Next</span><i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                    <button type="submit" class="btn btn-success" id="submitForm" style="display: none;">
+                                        <i class="fas fa-check me-2"></i><span data-i18n="form.check">Check My Health</span>
+                                    </button>
+                                </div>
+                                <div class="mt-3 d-flex gap-2 flex-wrap">
+                                    <button type="button" id="importWearables" class="btn btn-outline-secondary">
+                                        <i class="fas fa-watch me-2"></i><span data-i18n="wearables.import">Import Wearable Data</span>
+                                    </button>
+                                    <button type="button" id="connectHeartRate" class="btn btn-outline-secondary">
+                                        <i class="fas fa-bluetooth-b me-2"></i><span data-i18n="wearables.connect">Connect Heart Rate Sensor</span>
+                                    </button>
+                                    <button type="button" id="openSymptomChecker" class="btn btn-outline-primary" data-bs-toggle="offcanvas" data-bs-target="#symptomCanvas">
+                                        <i class="fas fa-comments me-2"></i><span data-i18n="symptoms.checker">Symptom Checker</span>
+                                    </button>
+                                    <button type="button" id="openDoctor" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#doctorModal">
+                                        <i class="fas fa-user-md me-2"></i><span data-i18n="doctor.connect">Doctor Connect</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!-- Results Display -->
+                <div class="col-lg-6">
+                    <div class="results-card">
+                        <div class="results-header">
+                            <h5>
+                                <i class="fas fa-chart-pie me-2"></i><span data-i18n="results.title">Your Results</span>
+                            </h5>
+                            <p data-i18n="results.subtitle">See your health check results here</p>
+                        </div>
+                        <div class="results-body">
+                            <div id="resultsContainer" class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                                <h6 data-i18n="results.ready">Ready to Check Your Health?</h6>
+                                <p data-i18n="results.fill">Fill in your information and click "Check My Health" to see your results</p>
+                            </div>
+                            <div id="predictionResults" style="display: none;">
+                                <div class="risk-summary">
+                                    <div class="risk-level" id="riskLevel"></div>
+                                    <div class="risk-score" id="riskScore"></div>
+                                    <div class="confidence-meter">
+                                        <div class="confidence-label" data-i18n="results.confidence">How sure are we?</div>
+                                        <div class="confidence-bar">
+                                            <div id="confidenceFill" class="confidence-fill"></div>
+                                        </div>
+                                        <div class="confidence-text" id="confidenceText"></div>
+                                    </div>
+                                    <div id="emergencyBanner" class="alert alert-danger mt-3" style="display:none">
+                                        ⚠️ <span data-i18n="emergency.alert">High Risk! Immediate Doctor Consultation Required.</span>
+                                        <div class="mt-2 d-flex gap-2 flex-wrap">
+                                            <a id="findHospitals" class="btn btn-light btn-sm" target="_blank"><i class="fas fa-hospital me-1"></i><span data-i18n="emergency.find">Find Nearby Hospitals</span></a>
+                                            <span class="badge bg-light text-dark" id="emergencyNumbers">911 | 108</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="disease-risks">
+                                    <div class="risk-item">
+                                        <div class="risk-icon heart-risk">
+                                            <i class="fas fa-heart"></i>
+                                        </div>
+                                        <div class="risk-details">
+                                            <h6 data-i18n="results.heart">Heart Disease Risk</h6>
+                                            <div id="heartRisk" class="risk-percentage"></div>
+                                        </div>
+                                    </div>
+                                    <div class="risk-item">
+                                        <div class="risk-icon diabetes-risk">
+                                            <i class="fas fa-tint"></i>
+                                        </div>
+                                        <div class="risk-details">
+                                            <h6 data-i18n="results.diabetes">Diabetes Risk</h6>
+                                            <div id="diabetesRisk" class="risk-percentage"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <canvas id="riskPie"></canvas>
+                                </div>
+                                <div class="mb-3">
+                                    <canvas id="riskGauge" height="140"></canvas>
+                                </div>
+                                <div class="mb-3">
+                                    <canvas id="vitalsLine"></canvas>
+                                </div>
+                                <div class="recommendations-section">
+                                    <h6><i class="fas fa-lightbulb me-2"></i><span data-i18n="results.whatYouCanDo">What You Can Do</span></h6>
+                                    <div id="recommendations" class="recommendations-list">
+                                        <ul id="recommendationsList"></ul>
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-2 mt-2">
+                                        <button id="speakRecommendations" class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-volume-up me-1"></i><span data-i18n="tts.read">Read Out</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="recommendations-section">
+                                    <h6><i class="fas fa-utensils me-2"></i><span data-i18n="food.title">Food Suggestions</span></h6>
+                                    <div class="row g-2">
+                                        <div class="col-md-6">
+                                            <div class="p-2 bg-light rounded">
+                                                <h6 class="mb-2 text-success" data-i18n="food.eat">Eat ✅</h6>
+                                                <ul id="foodsEat" class="mb-0"></ul>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="p-2 bg-light rounded">
+                                                <h6 class="mb-2 text-danger" data-i18n="food.avoid">Avoid ❌</h6>
+                                                <ul id="foodsAvoid" class="mb-0"></ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="recommendations-section">
+                                    <h6><i class="fas fa-star me-2"></i><span data-i18n="gamification.title">Your Health Score & Badges</span></h6>
+                                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                                        <div class="display-6" id="healthScore">--</div>
+                                        <div id="badges" class="d-flex gap-2"></div>
+                                    </div>
+                                </div>
+                                <div class="recommendations-section">
+                                    <small class="text-muted d-block" id="disclaimer">This is not a diagnosis. Please consult a doctor.</small>
+                                    <small class="text-muted d-block" id="quote"></small>
+                                </div>
+                                <div class="action-buttons">
+                                    <button id="exportPDF" class="btn btn-outline-primary">
+                                        <i class="fas fa-download me-2"></i><span data-i18n="results.saveReport">Save Report</span>
+                                    </button>
+                                    <button id="exportPrescription" class="btn btn-outline-primary">
+                                        <i class="fas fa-file-medical me-2"></i><span data-i18n="results.prescription">Prescription</span>
+                                    </button>
+                                    <button id="resetForm" class="btn btn-outline-secondary">
+                                        <i class="fas fa-redo me-2"></i><span data-i18n="results.startOver">Start Over</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="form-card">
+                            <div class="form-header">
+                                <h5><i class="fas fa-history me-2"></i><span data-i18n="history.title">Your Past Checks</span></h5>
+                                <p data-i18n="history.subtitle">Track your progress over time</p>
+                            </div>
+                            <div class="form-body">
+                                <canvas id="historyChart"></canvas>
+                                <div id="historyList" class="mt-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="form-card">
+                            <div class="form-header">
+                                <h5><i class="fas fa-list-check me-2"></i><span data-i18n="tracker.title">Diet & Lifestyle Tracker</span></h5>
+                                <p data-i18n="tracker.subtitle">Log your day and get instant alerts</p>
+                            </div>
+                            <div class="form-body">
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-4">
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-mug-hot"></i></span>
+                                            <input type="number" id="waterIntake" class="form-control" placeholder="Water (glasses)">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-drumstick-bite"></i></span>
+                                            <input type="text" id="foodLog" class="form-control" placeholder="Food item">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-person-running"></i></span>
+                                            <input type="number" id="exerciseMins" class="form-control" placeholder="Exercise (mins)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap mb-2">
+                                    <button id="addWater" class="btn btn-outline-primary btn-sm"><i class="fas fa-plus"></i><span class="ms-2" data-i18n="tracker.addWater">Add Water</span></button>
+                                    <button id="addFood" class="btn btn-outline-primary btn-sm"><i class="fas fa-plus"></i><span class="ms-2" data-i18n="tracker.addFood">Add Food</span></button>
+                                    <button id="addExercise" class="btn btn-outline-primary btn-sm"><i class="fas fa-plus"></i><span class="ms-2" data-i18n="tracker.addExercise">Add Exercise</span></button>
+                                </div>
+                                <div id="trackerAlerts"></div>
+                                <div id="trackerList" class="small text-muted"></div>
+                                <div class="mt-3">
+                                    <h6 class="mb-1"><i class="fas fa-flag-checkered me-2"></i><span data-i18n="challenges.title">Daily Challenges</span></h6>
+                                    <div id="challenges" class="d-flex gap-2 flex-wrap"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diet & Lifestyle (separate tab section) -->
+    <section id="tracker" class="py-5" style="display:none;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title"><i class="fas fa-list-check me-2"></i>Diet & Lifestyle</h2>
+                    <p class="section-subtitle">Track your water, food and exercise</p>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h5><i class="fas fa-droplet me-2"></i>Daily Tracker</h5>
+                            <p>Log your day and get instant alerts</p>
+                        </div>
+                        <div class="form-body">
+                            <div class="row g-2 mb-3">
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-mug-hot"></i></span>
+                                        <input type="number" id="waterIntake2" class="form-control" placeholder="Water (glasses)">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-drumstick-bite"></i></span>
+                                        <input type="text" id="foodLog2" class="form-control" placeholder="Food item">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-person-running"></i></span>
+                                        <input type="number" id="exerciseMins2" class="form-control" placeholder="Exercise (mins)">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap mb-2">
+                                <button id="addWater2" class="btn btn-outline-primary btn-sm"><i class="fas fa-plus"></i><span class="ms-2">Add Water</span></button>
+                                <button id="addFood2" class="btn btn-outline-primary btn-sm"><i class="fas fa-plus"></i><span class="ms-2">Add Food</span></button>
+                                <button id="addExercise2" class="btn btn-outline-primary btn-sm"><i class="fas fa-plus"></i><span class="ms-2">Add Exercise</span></button>
+                            </div>
+                            <div class="progress mb-2" style="height: 10px;">
+                                <div id="waterProgress2" class="progress-bar bg-info" style="width:0%"></div>
+                            </div>
+                            <div class="progress mb-2" style="height: 10px;">
+                                <div id="exerciseProgress2" class="progress-bar bg-success" style="width:0%"></div>
+                            </div>
+                            <div id="trackerAlerts2"></div>
+                            <div id="trackerList2" class="small text-muted"></div>
+                            <div class="mt-3">
+                                <h6 class="mb-1"><i class="fas fa-flag-checkered me-2"></i>Daily Challenges</h6>
+                                <div id="challenges2" class="d-flex gap-2 flex-wrap"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h5><i class="fas fa-utensils me-2"></i>Food Recommendations</h5>
+                            <p>Balanced diet guidance</p>
+                        </div>
+                        <div class="form-body">
+                            <div class="row g-2">
+                                <div class="col-12">
+                                    <table class="table table-striped table-sm">
+                                        <thead><tr><th>Fruits</th><th>Vegetables</th><th>Whole Grains</th><th>Lean Proteins</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Apple, Berries</td><td>Spinach, Broccoli</td><td>Oats, Brown Rice</td><td>Chicken, Fish</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports Section -->
+    <section id="reports" class="py-5" style="display:none;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-4">
+                    <h2 class="section-title"><i class="fas fa-chart-line me-2"></i>Progress Reports</h2>
+                    <p class="section-subtitle">Track trends and export reports</p>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                    <div class="form-card">
+                        <div class="form-header"><h5><i class="fas fa-heart me-2"></i>Vitals Over Time</h5><p>BP, HR, Blood Sugar</p></div>
+                        <div class="form-body">
+                            <canvas id="trendVitals"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="form-card">
+                        <div class="form-header"><h5><i class="fas fa-dumbbell me-2"></i>Weekly Exercise</h5><p>Minutes per day</p></div>
+                        <div class="form-body">
+                            <canvas id="weeklyExercise"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="form-card">
+                        <div class="form-header"><h5><i class="fas fa-apple-whole me-2"></i>Food Groups</h5><p>Distribution</p></div>
+                        <div class="form-body">
+                            <canvas id="foodGroups"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 d-flex align-items-stretch">
+                    <div class="form-card w-100">
+                        <div class="form-header"><h5><i class="fas fa-file-export me-2"></i>Export & Share</h5><p>PDF or Email</p></div>
+                        <div class="form-body d-flex flex-column gap-2">
+                            <button class="btn btn-outline-primary" id="exportReports"><i class="fas fa-file-pdf me-2"></i>Export PDF</button>
+                            <button class="btn btn-outline-secondary" id="shareEmail"><i class="fas fa-envelope me-2"></i>Share via Email</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Connect Section -->
+    <section id="doctor" class="py-5" style="display:none;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-4">
+                    <h2 class="section-title"><i class="fas fa-user-md me-2"></i>Doctor Connect</h2>
+                    <p class="section-subtitle">Secure video consultation</p>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="form-card">
+                        <div class="form-header"><h5><i class="fas fa-video me-2"></i>Video Call</h5><p>With full controls</p></div>
+                        <div class="form-body">
+                            <div id="jitsiContainer" style="height:60vh; border:1px solid #e2e8f0; border-radius:12px;"></div>
+                            <div class="mt-2 d-flex gap-2 flex-wrap">
+                                <button class="btn btn-primary" id="startCall"><i class="fas fa-phone"></i><span class="ms-2">Start Call</span></button>
+                                <button class="btn btn-outline-danger" id="endCall"><i class="fas fa-phone-slash"></i><span class="ms-2">End Call</span></button>
+                            </div>
+                            <div class="mt-3">
+                                <h6 class="mb-1"><i class="fas fa-file-alt me-2"></i>Call Summary</h6>
+                                <div id="callSummary" class="small text-muted"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+    </section>
+            
+    <!-- Settings Section -->
+    <section id="settings" class="py-5" style="display:none;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-4">
+                    <h2 class="section-title"><i class="fas fa-gear me-2"></i>Settings</h2>
+                    <p class="section-subtitle">Personalize your experience</p>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                    <div class="form-card">
+                        <div class="form-header"><h5><i class="fas fa-user me-2"></i>Account</h5><p>Login & Preferences</p></div>
+                        <div class="form-body">
+                            <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#authModal"><i class="fas fa-right-to-bracket me-2"></i>Login / Sign Up</button>
+                            <button class="btn btn-outline-secondary ms-2" id="guestMode"><i class="fas fa-user-clock me-2"></i>Guest Mode</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="form-card">
+                        <div class="form-header"><h5><i class="fas fa-display me-2"></i>Appearance</h5><p>Theme & Language</p></div>
+                        <div class="form-body d-flex flex-wrap gap-2">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="darkModeToggle2">
+                                <label class="form-check-label" for="darkModeToggle2">Dark Mode</label>
+                        </div>
+                            <div>
+                                <div class="dropdown d-inline">
+                                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"><i class="fas fa-language me-2"></i>Language</button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item lang-option" data-lang="en">English</a></li>
+                                        <li><a class="dropdown-item lang-option" data-lang="hi">हिन्दी</a></li>
+                                        <li><a class="dropdown-item lang-option" data-lang="te">తెలుగు</a></li>
+                                        <li><a class="dropdown-item lang-option" data-lang="ta">தமிழ்</a></li>
+                                        <li><a class="dropdown-item lang-option" data-lang="es">Español</a></li>
+                                    </ul>
+                    </div>
+                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0" data-i18n="footer.madeWith">Made with ❤️ to help you stay healthy</p>
+        </div>
+    </footer>
+
+    <!-- Symptom Checker Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="symptomCanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title"><i class="fas fa-comments me-2"></i><span data-i18n="symptoms.title">Symptom Checker</span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="symptomChat" class="flex-grow-1 mb-3" style="overflow:auto; max-height:50vh;"></div>
+            <div class="input-group">
+                <input type="text" id="symptomInput" class="form-control" placeholder="e.g., fatigue, chest pain">
+                <button class="btn btn-outline-secondary" id="micSymptom" title="Speak"><i class="fas fa-microphone"></i></button>
+                <button class="btn btn-primary" id="sendSymptom"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <small class="text-muted mt-2" data-i18n="symptoms.disclaimer">This is not a diagnosis. Please consult a doctor.</small>
+        </div>
+    </div>
+
+    <!-- Doctor Connect Modal -->
+    <div class="modal fade" id="doctorModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-fullscreen-sm-down">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-md me-2"></i><span data-i18n="doctor.title">Doctor Connect</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <iframe id="jitsiFrame" style="width:100%; height:70vh; border:0;" allow="camera; microphone; fullscreen; display-capture"></iframe>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal fade" id="authModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user me-2"></i><span data-i18n="auth.title">Login / Sign Up</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label" for="authEmail">Email</label>
+                        <input type="email" id="authEmail" class="form-control" placeholder="you@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="authPassword">Password</label>
+                        <input type="password" id="authPassword" class="form-control" placeholder="••••••••">
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button class="btn btn-primary" id="loginBtn" data-i18n="auth.login">Login</button>
+                        <button class="btn btn-outline-primary" id="signupBtn" data-i18n="auth.signup">Sign Up</button>
+                        <button class="btn btn-outline-danger" id="googleBtn"><i class="fab fa-google me-1"></i>Google</button>
+                        <button class="btn btn-outline-secondary" id="guestBtn" data-i18n="auth.guest">Continue as Guest</button>
+                    </div>
+                    <small class="text-muted d-block mt-2">Tip: Without Firebase config, we store history locally.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.18.0/dist/tf.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://meet.jit.si/external_api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="auth.js"></script>
+    <script src="doctor.js"></script>
+    <script src="tracker.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
